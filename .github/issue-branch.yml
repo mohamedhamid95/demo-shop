@@ -1,0 +1,8 @@
+branchName: 'issue-${issue.number}/${issue.title}'
+mode: 'immediate'
+silent: true
+autoLinkIssue: true
+autoCloseIssue: true
+openPR: true
+copyIssueAssigneeToPR: true
+copyPullRequestTemplateToPR: true

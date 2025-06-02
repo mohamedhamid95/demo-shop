@@ -1,0 +1,62 @@
+name: Shopify CLI
+
+on:
+  # For Debug purposes
+  issues:
+    types: [ reopened ]
+
+  #pull_request:
+  #  types: [ opened ]
+
+env:
+  STORE: ${{ secrets.SHOPIFY_FLAG_STORE }}
+  ACCESS_TOKEN: ${{ secrets.SHOPIFY_CLI_THEME_TOKEN }}
+  THEME_ID: ${{ github.event.issue.title }}
+
+jobs:
+  create_shopify_theme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Shopify - Sync Repository 
+        run: echo ${{ env.STORE }} ${{ env.THEME_ID }}
+
+      - name: Install Shopify CLI
+        run: npm install -g @shopify/cli
+        
+      - name: Shopify - Copy Live Theme
+        run: |
+          shopify theme pull \
+            -l \
+            --store ${{ env.STORE }} \
+            --password ${{ env.ACCESS_TOKEN }}
+
+      - name: Shopify - Publish Custom Theme
+        run: |
+          shopify theme push \
+            --json \
+            --theme ${{ env.THEME_ID }} \
+            --unpublished \
+            --store ${{ env.STORE }} \
+            --password ${{ env.ACCESS_TOKEN }}
+
+      - name: Shopify - Check Theme 
+        run: |
+          shopify theme check \
+            --json \
+            --theme ${{ env.THEME_ID }} \
+            --store ${{ env.STORE }} \
+            --password ${{ env.ACCESS_TOKEN }}
+
+
+      #- name: Upload theme
+      #  run: |
+      #    shopify theme push \
+      #      --json \
+      #      --theme your-theme-name-or-id \
+      #      --store ${{ secrets.SHOPIFY_STORE }} \
+      #      --password ${{ secrets.SHOPIFY_CLI_THEME_TOKEN }}
