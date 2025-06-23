@@ -8,15 +8,15 @@
     margin: 0 -15px;
     padding: 5px 0;
 
-    background-color: black;
+    background-color: #000;
 }
 
 .aa-0000-badge-image{
-    height: 25px;
+    max-height: 25px;
 }
 
 .aa-0000-badge-text{
     font-size: 12px;
     font-weight: 600;
-    color: white;
+    color: #fff;
 }
