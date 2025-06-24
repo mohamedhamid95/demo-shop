@@ -221,6 +221,9 @@
       "show_more": "Mehr anzeigen",
       "show_less": "Weniger anzeigen",
       "filter_and_operator_subtitle": "Allen entsprechen"
+    },
+    "badge":{
+      "text": "Mehr als 100.000 zufriedene Kunden",
     }
   },
   "templates": {

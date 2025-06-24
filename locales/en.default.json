@@ -221,6 +221,9 @@
       "sort_by_label": "Sort by:",
       "to": "To",
       "clear_filter": "Remove filter"
+    },
+    "badge":{
+      "text": "Over 100.000 satisfied customers",
     }
   },
   "templates": {
