@@ -186,7 +186,8 @@
       "product_variants": "Produktvarianten",
       "taxes_included": "Inkl. Steuern.",
       "duties_included": "Inkl. Zollgebühren.",
-      "duties_and_taxes_included": "Inkl. Zollgebühren und Steuern."
+      "duties_and_taxes_included": "Inkl. Zollgebühren und Steuern.",
+      "happy_customer_badge": "Mehr als 100.000 zufriedene Kunden"
     },
     "modal": {
       "label": "Medien-Galerie"
